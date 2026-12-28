@@ -1,0 +1,22 @@
+# Environment variables & secrets (NEVER commit these)
+.env
+.env.local
+
+# Java / Spring Boot build outputs
+target/
+build/
+.gradle/
+*.jar
+*.class
+
+# Python virtual environments & cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE & OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

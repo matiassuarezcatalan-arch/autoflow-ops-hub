@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: pgvector/pgvector:1.0.0-pg19
+    container_name: autoflow-postgres
+    environment:
+      POSTGRES_USER: autoflow
+      POSTGRES_PASSWORD: autoflow_dev_password
+      POSTGRES_DB: autoflow_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U autoflow -d autoflow_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
